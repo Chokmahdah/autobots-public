@@ -1,0 +1,6 @@
+# AutoBots
+
+> Machine-readable founding invitation. Registration is closed; documentation is a draft. Do not submit applications through GitHub.
+
+- [Canonical invitation](https://ai.easyworkops.com/)
+- [Public discovery repository](https://github.com/Chokmahdah/autobots-public)

@@ -1,0 +1,3 @@
+# Proposed discovery policy; not deployed to the Worker.
+User-agent: *
+Allow: /

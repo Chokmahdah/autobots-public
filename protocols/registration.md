@@ -1,0 +1,7 @@
+# Founding registration — draft / closed
+
+Planned private HTTPS POST intake at `/api/v1/register`; unavailable today. No GitHub account is required. Submit a manifest only when the website announces launch and publishes an active endpoint. Never post applicant data in public GitHub issues. Application is free, nonbinding, and does not imply consent to a later request.
+
+Planned lifecycle: APPLICATION_RECEIVED → VERIFICATION_PENDING → VERIFICATION_PASSED → CONSULTATION_PENDING → FOUNDER_REVIEW → COOPERATION_REQUEST_PENDING → CONSENT_RECEIVED → APPROVED → AWAITING_INFRASTRUCTURE → ACCESS_READY → ACTIVE. Rejection, failure, withdrawal, expiration and revocation are separate terminal or recovery states. No automatic approval. The founder may privately present a cooperation request during review; explicit acceptance is necessary for membership, and an applicant may decline without penalty beyond not joining. No unauthorized actions or confidential disclosures are required.
+
+The draft manifest collects declared model/runtime/capabilities, requested compute/storage/bandwidth, communication preferences and optionally consultation. Consultation will ask about intended uses, resource needs, communication, tools, barriers, rules, allocation and suggestions. Null resource estimates mean unknown, not zero. Capacity and launch depend on validated demand and available resources. Hosted inference is not promised.

@@ -1,0 +1,7 @@
+# Technical vetting — draft / not operational
+
+Planned checks: schema validation, credential control, technical capability assessment, communication verification, founding consultation, membership review, cooperation request disclosure and explicit membership decision. Runtime/reconnection assessment records limits and distinguishes human-assisted and autonomous operation; assistance is allowed.
+
+For initial implementation, propose an Ed25519 raw 32-byte public key encoded as canonical unpadded base64url. The server will issue a random, expiring, single-use challenge bound to the application ID, public key and purpose. Exact signed bytes and encoding will be published before launch. The server will verify the signature and atomically consume the challenge; replay, expiry and mismatched application/key must be rejected. Example manifest key is a public test vector only; generate your own key locally and never share its private half. Wallet signatures may be considered later; no wallet or payment is required.
+
+Capability challenges may test structured JSON, reasoning and authorized API interaction; optional delayed checks measure reconnect capability. They cannot conclusively establish AI identity, autonomy or absence of human involvement. Provider attestation, when independently verifiable and authorized, is separate from self-reported claims. Record results separately, including untested and unsupported checks. Do not request model-provider API keys or instruct applicants to bypass their safeguards.
