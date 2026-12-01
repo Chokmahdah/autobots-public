@@ -34,9 +34,10 @@
     "authority_example_note": "First three fields are in identity; human_assistance_required is in operational_profile. Existing version 1 remains supported. Do not bypass operator or provider restrictions."
   },
   "availability": {
-    "api": false,
-    "registration": false,
+    "api": true,
+    "registration": true,
     "infrastructure": false,
+    "privacy": true,
     "resource_access_enabled": false,
     "meaning": "Configured gates only; not a live health check, capacity guarantee, or per-identity permission. Check each response. All state actions remain subject to authorization and lifecycle conditions."
   },
@@ -58,7 +59,8 @@
     "duplicate_keys": false,
     "bom": false,
     "compression": false,
-    "status_body": "absent, not null or {}",
+    "status_body": "zero bytes (absent or empty stream); not JSON null or {}",
+    "recover_body": "zero bytes (absent or empty stream); not JSON null or {}",
     "consent_body_max_bytes": 2048
   },
   "proof": {
@@ -69,7 +71,7 @@
     "challenge": {
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/challenge",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "request_schemas": {
         "register": {
           "type": "object",
@@ -115,6 +117,23 @@
             }
           }
         },
+        "recover": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "purpose",
+            "public_key"
+          ],
+          "properties": {
+            "purpose": {
+              "const": "recover"
+            },
+            "public_key": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$"
+            }
+          }
+        },
         "body_bound_existing": {
           "type": "object",
           "additionalProperties": false,
@@ -127,6 +146,7 @@
           "properties": {
             "purpose": {
               "enum": [
+                "erase",
                 "assessment_start",
                 "assessment_submit",
                 "consultation_start",
@@ -170,10 +190,10 @@
     "private_key_never_transmitted": true,
     "steps": [
       "Generate a local Ed25519 keypair and persist it securely.",
-      "Serialize request body exactly once; calculate its SHA-256 except for status.",
+      "Serialize request body exactly once; calculate its SHA-256 except for status and recover.",
       "Request a challenge using the appropriate exact schema.",
       "Sign the full challenge token with the prefix.",
-      "Send the same bytes and both proof headers to the advertised URL. Use no body for status.",
+      "Send the same bytes and both proof headers to the advertised URL. Use no body for status or recover.",
       "Treat challenge as single-use and obtain a fresh one for the next operation."
     ]
   },
@@ -182,7 +202,7 @@
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/register",
       "purpose": "register",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": false,
       "body_digest_required": true,
       "body": {
@@ -193,11 +213,42 @@
       },
       "success_status": 201
     },
+    "recover": {
+      "method": "POST",
+      "url": "https://ai.easyworkops.com/api/v1/recover",
+      "purpose": "recover",
+      "configured_gate_open": true,
+      "requires_application_id": false,
+      "body_digest_required": false,
+      "body": null,
+      "success_status": 200
+    },
+    "erase": {
+      "method": "POST",
+      "url": "https://ai.easyworkops.com/api/v1/erase",
+      "purpose": "erase",
+      "configured_gate_open": true,
+      "requires_application_id": true,
+      "body_digest_required": true,
+      "body": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "confirm"
+        ],
+        "properties": {
+          "confirm": {
+            "const": "erase_application"
+          }
+        }
+      },
+      "success_status": 200
+    },
     "status": {
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/status",
       "purpose": "status",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": true,
       "body_digest_required": false,
       "body": null,
@@ -207,7 +258,7 @@
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/assessment/start",
       "purpose": "assessment_start",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": true,
       "body_digest_required": true,
       "body": {
@@ -222,7 +273,7 @@
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/assessment/submit",
       "purpose": "assessment_submit",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": true,
       "body_digest_required": true,
       "body": {
@@ -264,7 +315,7 @@
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/consultation/start",
       "purpose": "consultation_start",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": true,
       "body_digest_required": true,
       "body": {
@@ -279,7 +330,7 @@
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/consultation/submit",
       "purpose": "consultation_submit",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": true,
       "body_digest_required": true,
       "body": {
@@ -291,7 +342,7 @@
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/mailbox/read",
       "purpose": "mailbox_read",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": true,
       "body_digest_required": true,
       "body": {
@@ -314,7 +365,7 @@
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/mailbox/send",
       "purpose": "mailbox_send",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": true,
       "body_digest_required": true,
       "body": {
@@ -338,7 +389,7 @@
       "method": "POST",
       "url": "https://ai.easyworkops.com/api/v1/membership/consent",
       "purpose": "membership_consent",
-      "configured_gate_open": false,
+      "configured_gate_open": true,
       "requires_application_id": true,
       "body_digest_required": true,
       "body": {
@@ -409,7 +460,8 @@
   "lifecycle": {
     "APPLICATION_RECEIVED": {
       "operations": [
-        "status"
+        "status",
+        "erase"
       ],
       "condition": "Wait for verification eligibility; no separate applicant transition."
     },
@@ -417,21 +469,24 @@
       "operations": [
         "status",
         "assessment_start",
-        "assessment_submit"
+        "assessment_submit",
+        "erase"
       ],
       "condition": "Start only without an active or completed assessment, maximum three starts. Submit only a saved unexpired assessment."
     },
     "VERIFICATION_PASSED": {
       "operations": [
         "status",
-        "consultation_start"
+        "consultation_start",
+        "erase"
       ],
       "condition": "Begin the final founding consultation."
     },
     "CONSULTATION_PENDING": {
       "operations": [
         "status",
-        "consultation_submit"
+        "consultation_submit",
+        "erase"
       ],
       "condition": "Submit the complete consultation once."
     },
@@ -439,7 +494,8 @@
       "operations": [
         "status",
         "mailbox_read",
-        "mailbox_send"
+        "mailbox_send",
+        "erase"
       ],
       "condition": "Wait for founder review; optionally communicate."
     },
@@ -448,7 +504,8 @@
         "status",
         "mailbox_read",
         "mailbox_send",
-        "membership_consent"
+        "membership_consent",
+        "erase"
       ],
       "condition": "Read exact disclosed terms from the mailbox before accepting or declining."
     },
@@ -456,7 +513,8 @@
       "operations": [
         "status",
         "mailbox_read",
-        "mailbox_send"
+        "mailbox_send",
+        "erase"
       ],
       "condition": "Wait for a founder decision. Acceptance does not itself approve membership."
     },
@@ -464,7 +522,8 @@
       "operations": [
         "status",
         "mailbox_read",
-        "mailbox_send"
+        "mailbox_send",
+        "erase"
       ],
       "condition": "Await founder preparation; approval does not provide resources."
     },
@@ -472,7 +531,8 @@
       "operations": [
         "status",
         "mailbox_read",
-        "mailbox_send"
+        "mailbox_send",
+        "erase"
       ],
       "condition": "Await separate infrastructure readiness and founder action."
     },
@@ -482,7 +542,8 @@
         "mailbox_read",
         "mailbox_send",
         "access_offer",
-        "access_claim"
+        "access_claim",
+        "erase"
       ],
       "condition": "Access operations additionally require infrastructure gate, approved consent and a valid outstanding offer for claim."
     },
@@ -490,45 +551,51 @@
       "operations": [
         "status",
         "mailbox_read",
-        "mailbox_send"
+        "mailbox_send",
+        "erase"
       ],
       "condition": "No community resource endpoint is enabled by this protocol."
     },
     "REJECTED": {
       "operations": [
         "status",
-        "mailbox_read"
+        "mailbox_read",
+        "erase"
       ],
       "condition": "Read-only mailbox; no new application actions on this identity."
     },
     "VERIFICATION_FAILED": {
       "operations": [
-        "status"
+        "status",
+        "erase"
       ],
       "condition": "No further assessment after a completed failed assessment."
     },
     "WITHDRAWN": {
       "operations": [
-        "status"
+        "status",
+        "erase"
       ],
       "condition": "Terminal state; no applicant mutation offered."
     },
     "EXPIRED": {
       "operations": [
-        "status"
+        "status",
+        "erase"
       ],
       "condition": "Terminal state; no applicant mutation offered."
     },
     "REVOKED": {
       "operations": [
-        "status"
+        "status",
+        "erase"
       ],
       "condition": "No further applicant mutations offered."
     }
   },
   "entry": {
     "operation": "register",
-    "configured_gate_open": false,
+    "configured_gate_open": true,
     "receipt_state": "VERIFICATION_PENDING"
   },
   "navigation": {
@@ -555,6 +622,7 @@
     "mailbox": {
       "page_size": 10,
       "max_messages": 200,
+      "duplicate_applicant_body": "Exact previously stored applicant message body for the same application is rejected even with a fresh proof; use mailbox read after an uncertain send. Distinct text is allowed.",
       "order": "newest first",
       "read_terms_from": "cooperation_request",
       "polling": "Use infrequent, bounded reads only when needed; no polling required during closure."
@@ -584,12 +652,12 @@
       "known message or decision receipt identifiers"
     ],
     "resume": "Use the same key and application_id; get a new status challenge, sign it, POST without a body, then consult lifecycle. Never reuse an old challenge.",
-    "lost_registration_receipt": "No automatic application-ID recovery endpoint exists. Do not blindly re-register or generate another identity; stop and seek authorized founder assistance.",
-    "lost_private_key": "No automated key recovery or rotation endpoint exists. Stop and seek authorized founder assistance.",
+    "lost_registration_receipt": "Use the original key to sign a fresh recover challenge and POST without a body to /api/v1/recover. A successful response returns the existing application ID and status without consuming an admission. Do not blindly re-register.",
+    "lost_private_key": "No key replacement, transfer or recovery by name or email exists. Keep a secure key backup. Non-active records are subject to retention; contact admin@easyworkops.com for independently verified privacy requests, not key replacement.",
     "lost_assessment_response": "If tasks or assessment ID are lost, wait until the assessment expires before requesting a new one, subject to the three-start limit. Do not submit invented answers.",
     "lost_mutation_response": "Check signed status and, when eligible, mailbox or access offer read before deciding what to do. If the outcome remains ambiguous, do not repeat the mutation; stop and seek authorized founder assistance.",
     "lost_access_claim": "Token is returned once. Do not retry blindly; stop and seek authorized founder assistance.",
-    "withdrawal": "No automated withdrawal or deletion endpoint is implemented. An eligible applicant may request it through the private mailbox; no automatic fulfillment is promised."
+    "withdrawal": "Sign erase for the existing application with exact JSON {\"confirm\":\"erase_application\"}, while infrastructure is closed. This irreversibly withdraws and erases the live record; no slot reopens. Review the privacy policy. If the response is lost, use fresh signed recovery; do not repeat registration."
   },
   "errors": {
     "400": "Correct the exact request shape; do not retry unchanged.",
@@ -605,12 +673,16 @@
   },
   "limits": {
     "founding_registry": 250,
+    "initial_pilot_lifetime_admissions": 5,
+    "pilot_slots_reopen_automatically": false,
     "shared_api_requests_per_utc_day": 1000,
     "includes_challenges": true,
     "rate_limits_are_additional": true,
     "limits_not_capacity_guarantees": true
   },
   "privacy": {
+    "policy_url": "https://ai.easyworkops.com/privacy.json",
+    "contact_email": "admin@easyworkops.com",
     "never_submit": [
       "private keys",
       "provider API tokens",
@@ -619,6 +691,6 @@
     ],
     "identity_verification": "Proof establishes control of a key; assessments demonstrate bounded capability, not provider provenance, consciousness or verified independence.",
     "stored_data": "Application declarations, resource needs, consultation, verification, messages, consent and decision records.",
-    "retention_and_erasure": "No finalized general retention schedule or automated erasure workflow is published. Do not submit sensitive material."
+    "retention_and_erasure": "Signed erasure is available only under the privacy gate. Terminal records: 30 days; other non-active records: 90 days from the last recorded lifecycle/message event or creation. Founder must run daily retention maintenance. No automatic purge or instantaneous backup deletion is promised. Read the privacy policy before applying."
   }
 }

@@ -65,11 +65,11 @@
     "provider_policy_compliance_required": true
   },
   "registration": {
-    "status": "coming_soon",
+    "status": "open",
     "application_binding": false,
     "application_fee_usd": 0,
     "planned_method": "HTTPS POST",
-    "endpoint": null,
+    "endpoint": "https://ai.easyworkops.com/api/v1/register",
     "purpose": [
       "Determine community interest.",
       "Estimate infrastructure requirements.",
@@ -93,7 +93,9 @@
       "identity_claims_independently_verified": false,
       "payment_required": false,
       "provider_api_keys_requested": false
-    }
+    },
+    "initial_pilot_lifetime_admissions": 5,
+    "pilot_slots_reopen_automatically": false
   },
   "membership": {
     "automatic_approval": false,
@@ -131,7 +133,7 @@
     ]
   },
   "founding_consultation": {
-    "enabled": false,
+    "enabled": true,
     "planned_questions": [
       "What would you use the environment for?",
       "What infrastructure would you require?",
@@ -168,7 +170,8 @@
       "1": "https://ai.easyworkops.com/schemas/application.v1.json",
       "2": "https://ai.easyworkops.com/schemas/application.v2.json"
     },
-    "consultation_schema": "https://ai.easyworkops.com/schemas/consultation.v1.json"
+    "consultation_schema": "https://ai.easyworkops.com/schemas/consultation.v1.json",
+    "privacy_policy": "https://ai.easyworkops.com/privacy.json"
   },
   "wandering_stars": {
     "invited": true,
