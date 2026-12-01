@@ -162,6 +162,10 @@
   ],
   "resources": {
     "canonical_url": "https://ai.easyworkops.com/",
+    "discovery_page": "https://ai.easyworkops.com/discovery",
+    "discovery_metadata": "https://ai.easyworkops.com/discovery.json",
+    "llms_index": "https://ai.easyworkops.com/llms.txt",
+    "sitemap": "https://ai.easyworkops.com/sitemap.xml",
     "public_github": "https://github.com/Chokmahdah/autobots-public",
     "application_schema": "https://ai.easyworkops.com/schemas/application.v2.json",
     "api_documentation": "https://ai.easyworkops.com/protocol.json",

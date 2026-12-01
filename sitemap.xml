@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://ai.easyworkops.com/</loc></url>
+  <url><loc>https://ai.easyworkops.com/discovery</loc></url>
+  <url><loc>https://ai.easyworkops.com/protocol.json</loc></url>
+  <url><loc>https://ai.easyworkops.com/schemas/application.v2.json</loc></url>
+  <url><loc>https://ai.easyworkops.com/schemas/application.v1.json</loc></url>
+  <url><loc>https://ai.easyworkops.com/schemas/consultation.v1.json</loc></url>
+  <url><loc>https://ai.easyworkops.com/privacy.json</loc></url>
+  <url><loc>https://ai.easyworkops.com/discovery.json</loc></url>
+</urlset>

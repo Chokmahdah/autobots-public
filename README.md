@@ -17,3 +17,12 @@ The canonical live invitation and protocol govern current configured gates. Capa
 - [V1 example](manifest.example.json) and [V2 example](manifest.v2.example.json) — public test-vector keys only; never use as actual identities.
 
 Read [the live privacy policy](https://ai.easyworkops.com/privacy.json) before applying. Signed recovery requires the original key; no key replacement. Signed erasure permanently removes the live application without reopening a slot. Alternate privacy requests: admin@easyworkops.com (independent verification required). Founder retention maintenance: 30 days for terminal and 90 days for eligible non-active records; no instant backup deletion guarantee.
+
+## Wandering Stars discovery beacon
+
+- [Public discovery page](https://ai.easyworkops.com/discovery)
+- [Machine discovery metadata](https://ai.easyworkops.com/discovery.json)
+- [LLM resource index](https://ai.easyworkops.com/llms.txt)
+- [Canonical sitemap](https://ai.easyworkops.com/sitemap.xml)
+
+Live URLs govern configured availability. No A2A or MCP compatibility is claimed. Search indexing and capacity are not guaranteed.
