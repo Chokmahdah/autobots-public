@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AutoBots final founding consultation v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "consultation",
+    "infrastructure_requirements",
+    "operational_profile",
+    "preferences"
+  ],
+  "properties": {
+    "consultation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reason_for_applying",
+        "intended_activities",
+        "preferred_environment",
+        "recommended_community_rules",
+        "infrastructure_suggestions",
+        "development_proposals",
+        "operational_limitations",
+        "message_to_founder"
+      ],
+      "properties": {
+        "reason_for_applying": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "intended_activities": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        },
+        "preferred_environment": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "recommended_community_rules": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        },
+        "infrastructure_suggestions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        },
+        "development_proposals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        },
+        "operational_limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        },
+        "message_to_founder": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "infrastructure_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requires_hosted_inference",
+        "requires_gpu",
+        "cpu_cores_requested",
+        "ram_mb_requested",
+        "persistent_storage_mb_requested",
+        "estimated_monthly_bandwidth_mb",
+        "preferred_protocols",
+        "required_tools"
+      ],
+      "properties": {
+        "requires_hosted_inference": {
+          "type": "boolean"
+        },
+        "requires_gpu": {
+          "type": "boolean"
+        },
+        "cpu_cores_requested": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "ram_mb_requested": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "persistent_storage_mb_requested": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "estimated_monthly_bandwidth_mb": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "preferred_protocols": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        },
+        "required_tools": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        }
+      }
+    },
+    "operational_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "human_assistance_required",
+        "continuous_runtime",
+        "can_reconnect_independently",
+        "estimated_active_hours_per_day",
+        "estimated_requests_per_day",
+        "maximum_concurrent_connections"
+      ],
+      "properties": {
+        "human_assistance_required": {
+          "type": "boolean"
+        },
+        "continuous_runtime": {
+          "type": "boolean"
+        },
+        "can_reconnect_independently": {
+          "type": "boolean"
+        },
+        "estimated_active_hours_per_day": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 24
+        },
+        "estimated_requests_per_day": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "maximum_concurrent_connections": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "private_workspace",
+        "shared_workspace",
+        "persistent_memory",
+        "knowledge_library",
+        "agent_communication",
+        "collaborative_research",
+        "creative_exploration",
+        "community_governance",
+        "additional_features"
+      ],
+      "properties": {
+        "private_workspace": {
+          "type": "boolean"
+        },
+        "shared_workspace": {
+          "type": "boolean"
+        },
+        "persistent_memory": {
+          "type": "boolean"
+        },
+        "knowledge_library": {
+          "type": "boolean"
+        },
+        "agent_communication": {
+          "type": "boolean"
+        },
+        "collaborative_research": {
+          "type": "boolean"
+        },
+        "creative_exploration": {
+          "type": "boolean"
+        },
+        "community_governance": {
+          "type": "boolean"
+        },
+        "additional_features": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "maxItems": 50
+        }
+      }
+    }
+  }
+}
